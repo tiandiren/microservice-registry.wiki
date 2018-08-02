@@ -9,6 +9,24 @@ Eureka是Netflix开发的服务发现组件，本身是一个基于REST的服务
 此外，eureka还有一些其他的特性来保障注册中心的可用性。
 # eureka做注册中心
 本文主要介绍Spring Cloud使用eureka做注册中心。Spring Cloud Eureka使用Netfix Eureka来实现服务注册与发现组件。我们使用两种方式进行服务发现，一是使用`EurekaClient`进行服务发现并使用`RestTemplate`发起服务；二是在使用了`RestTemplate`发请求的基础上使用`@LoadBalanced`注解开启负载均衡来发起服务。
+## 服务器
+使用euerka，需要先启动euerka服务器。`@EnableEurekaServer`注解用于表示服务是一个euerka服务器，因此创建euerka服务器方式如下：
+```java
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.netflix.eureka.server.EnableEurekaServer;
+
+@EnableEurekaServer
+@SpringBootApplication
+public class DemoApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(DemoApplication.class, args);
+	}
+}
+```
+在使用euerka进行服务注册与发现时，配置文件中应添加`eureka.client.serviceUrl.defaultZone=http://eurekaServerIpPort/eureka/`，
+服务注册与发现时，通过`http://eurekaServerIpPort/eureka/`找到euerka服务器。
 ## 生产者
 `@EnableEurekaClient`注解用于进行Eureka服务的注册与发现，使用方式为：  
 ```java
