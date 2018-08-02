@@ -1,9 +1,10 @@
 # etcd简介
-ETCD是CoreOS团队发起的，用于共享配置和服务发现的分布式，一致性的KV存储系统。ETCD考虑了CAP原则中的CP原则，因此在服务发现方面，与zookeeper一样，也会存在因保证一致性而丢弃一些可用数据的情况。 
+ETCD是CoreOS团队发起的，用于共享配置和服务发现的分布式，一致性的KV存储系统。ETCD考虑了CAP原则中的CP原则，因此在服务发现方面，与zookeeper一样，也会存在因保证一致性而丢弃一些可用数据的情况。 etcd相比于zookeeper更年轻，使用方便，有更大的发展空间
 # etcd做注册中心
 本文使用etcd做注册中心，来完成服务的注册与发现，以生产消费模式运行。环境为：  
 + windows下运行生产者和消费者，使用jdk1.8，gradle 4.8.1；  
 + linux使用ubuntu16.04环境运行zookeeper；  
+
 我们使用etcd4j作为java客户端，直接连接etcd进行服务注册与发现。  
 ## etcd启动
 etcd安装成功后，使用以下命令启动：    
