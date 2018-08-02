@@ -4,6 +4,8 @@ ZooKeeper是一个分布式的，开放源码的分布式应用程序协调服�
 本文使用zookeeper作为注册中心，来完成服务的注册与发现，以生产消费模式运行。环境为：  
 + windows下运行生产者和消费者，使用jdk1.8，gradle 4.8.1；  
 + linux环境运行zookeeper；  
+## zookeeper启动
+在linux上使用超级管理员启动zookeeper即可
 ## demo1：使用spring注解调用
 ### 生产者实现
 使用springBoot做一个简单的服务，bootstrap.properties文件配置为：  
