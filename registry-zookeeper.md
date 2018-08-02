@@ -5,7 +5,7 @@ ZooKeeper是一个分布式的，开放源码的分布式应用程序协调服�
 + windows下运行生产者和消费者，使用jdk1.8，gradle 4.8.1；  
 + linux使用ubuntu16.04环境运行zookeeper；  
 
-spring中有注解可以直接使用zookeeper，我们在demo1中进行了介绍；为了更清晰的查看zookeeper作为注册中心的运行过程，我们使用zookeeper客户端直接访问zookeeper服务器，进行服务的注册与发现。
+spring中有注解可以直接使用zookeeper，我们在demo1中进行了介绍；为了更清晰的查看zookeeper作为注册中心的运行过程，demo2中我们使用zookeeper客户端直接访问zookeeper服务器，进行服务的注册与发现。
 ## zookeeper启动
 在linux上使用超级管理员启动zookeeper服务即可
 ## demo1：使用spring注解调用
