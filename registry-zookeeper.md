@@ -3,9 +3,11 @@ ZooKeeper是一个分布式的，开放源码的分布式应用程序协调服�
 # zookeeper做注册中心
 本文使用zookeeper作为注册中心，来完成服务的注册与发现，以生产消费模式运行。环境为：  
 + windows下运行生产者和消费者，使用jdk1.8，gradle 4.8.1；  
-+ linux环境运行zookeeper；  
++ linux使用ubuntu16.04环境运行zookeeper；  
+
+spring中有注解可以直接使用zookeeper，我们在demo1中进行了介绍；为了更清晰的查看zookeeper作为注册中心的运行过程，我们使用zookeeper客户端直接访问zookeeper服务器，进行服务的注册与发现。
 ## zookeeper启动
-在linux上使用超级管理员启动zookeeper即可
+在linux上使用超级管理员启动zookeeper服务即可
 ## demo1：使用spring注解调用
 ### 生产者实现
 使用springBoot做一个简单的服务，bootstrap.properties文件配置为：  
@@ -14,7 +16,7 @@ server.port=9999
 spring.application.name=zookeeperProducer
 spring.cloud.zookeeper.connectString=10.1.20.105:2181
 ```
-设置生产者端口为9999，服务名称为zookeeperProducer  
+设置生产者端口为9999，服务名称为zookeeperProducer，spring.cloud.zookeeper.connectString为zookeeper的地址    
 对外提供服务为:\hi
 ```java
 import org.springframework.beans.factory.annotation.Autowired;
